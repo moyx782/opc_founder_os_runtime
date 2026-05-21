@@ -91,6 +91,5 @@ tests/                pytest tests
 .github/workflows/ci.yml
 ```
 
-## 安全边界
 
-本地 Runtime 可以写文件、初始化 SQLite 和启动 Web 服务，因此不建议上传到 SkillHub。SkillHub 只上传 `skills/opc_founder_os_safe` 的安全文档版；本仓库作为本地运行时和 GitHub 工程维护。
+
