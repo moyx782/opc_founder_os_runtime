@@ -1,0 +1,23 @@
+capabilities:
+  project_intake:
+    description: 收集项目背景、目标用户、当前决策和资源约束。
+  document_understanding:
+    description: 理解上传或描述的资料，生成摘要、信息缺口和证据提取计划。
+  private_knowledge_retrieval:
+    description: 读取用户自有资料、历史笔记、项目报告或已有结论。
+  authoritative_source_planning:
+    description: 规划官方来源、权威媒体和行业资料的检索路径。
+  evidence_assessment:
+    description: 根据权威性、时效性、相关性、具体性和交叉验证评分。
+  scenario_analysis:
+    description: 识别和排序可落地应用场景。
+  business_validation:
+    description: 识别商业假设、风险和低成本验证实验。
+  mvp_planning:
+    description: 定义 MVP 功能范围、里程碑和验收标准。
+  knowledge_base_planning:
+    description: 规划项目资料库、证据库、任务库和模块输出归档。
+  dashboard_planning:
+    description: 规划网页面板、数据字段和人工维护流程。
+  report_generation:
+    description: 生成结构化报告、路演提纲和执行摘要。

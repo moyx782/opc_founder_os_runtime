@@ -1,0 +1,107 @@
+suite:
+  id: opc_founder_os_safe_cn
+  name: OPC 一人公司 Founder OS 安全版
+  version: 1.3.2
+  language: zh-CN
+  security_mode: skillhub_safe
+  design_principles:
+    - decision_driven
+    - safe_by_default
+    - capability_routed
+    - async_first
+    - subagent_friendly
+    - knowledge_base_planning
+    - evidence_based
+    - china_authoritative_sources_first
+modules:
+  - id: 00_orchestrator
+    name: 总控路由器
+    path: skills/00_orchestrator/SKILL.md
+    load_when: 用户提出复合任务、完整评估、参赛材料、商业决策或需要多个模块协作时
+    dependencies: []
+    parallelizable: true
+    output: task_board, routing_plan, merge_plan
+  - id: 01_project_intake
+    name: 项目建档
+    path: skills/01_project_intake/SKILL.md
+    load_when: 缺少项目基础信息、目标用户、当前决策或资源约束时
+    dependencies: []
+    parallelizable: false
+    output: project_profile
+  - id: 02_document_ingestion
+    name: 材料解析规划
+    path: skills/02_document_ingestion/SKILL.md
+    load_when: 用户上传或描述论文、PPT、报告、政策、网页、图片、表格或项目资料时
+    dependencies: []
+    parallelizable: true
+    output: document_digest_plan, extraction_plan
+  - id: 03_ip_risk_triage
+    name: IP 与确权风险初筛
+    path: skills/03_ip_risk_triage/SKILL.md
+    load_when: 涉及技术来源、专利、论文、合作开发、成果转化或比赛公开风险时
+    dependencies: [01_project_intake, 02_document_ingestion]
+    parallelizable: true
+    output: ip_risk_matrix
+  - id: 04_strategic_intelligence
+    name: PESTEL 战略情报
+    path: skills/04_strategic_intelligence/SKILL.md
+    load_when: 需要政策、市场、用户、技术、环境、法律或宏观环境分析时
+    dependencies: [01_project_intake]
+    parallelizable: true
+    output: pestel_missing_info_matrix, evidence_plan
+  - id: 05_scenario_matching
+    name: 应用场景匹配
+    path: skills/05_scenario_matching/SKILL.md
+    load_when: 需要选择第一落地场景、排序应用方向或判断场景优先级时
+    dependencies: [01_project_intake, 04_strategic_intelligence]
+    parallelizable: true
+    output: scenario_priority_matrix
+  - id: 06_user_persona
+    name: 用户画像与 JTBD
+    path: skills/06_user_persona/SKILL.md
+    load_when: 需要明确用户、购买者、决策链、痛点和 Jobs-To-Be-Done 时
+    dependencies: [05_scenario_matching]
+    parallelizable: true
+    output: persona_cards, jtbd_table
+  - id: 07_business_model
+    name: 商业模式验证
+    path: skills/07_business_model/SKILL.md
+    load_when: 需要收费方式、商业路径、最危险假设或验证实验时
+    dependencies: [05_scenario_matching, 06_user_persona]
+    parallelizable: true
+    output: business_hypotheses, validation_plan
+  - id: 08_mvp_roadmap
+    name: MVP 路线图
+    path: skills/08_mvp_roadmap/SKILL.md
+    load_when: 需要功能范围、开发里程碑、验证路径和下一步任务时
+    dependencies: [07_business_model]
+    parallelizable: true
+    output: mvp_scope, roadmap
+  - id: 09_report_generator
+    name: 报告生成
+    path: skills/09_report_generator/SKILL.md
+    load_when: 需要参赛报告、路演提纲、一页纸或阶段性总结时
+    dependencies: [01_project_intake, 04_strategic_intelligence, 05_scenario_matching, 07_business_model, 08_mvp_roadmap]
+    parallelizable: false
+    output: final_report, executive_summary
+  - id: 10_knowledge_base_manager
+    name: 资料库规划
+    path: skills/10_knowledge_base_manager/SKILL.md
+    load_when: 需要保存、检索、归档或复用项目资料、证据、任务状态和模块输出时
+    dependencies: [01_project_intake]
+    parallelizable: true
+    output: kb_structure, evidence_storage_plan
+  - id: 11_workspace_planner
+    name: Workspace 规划
+    path: skills/11_workspace_planner/SKILL.md
+    load_when: 用户希望建立本地项目工作区、资料夹结构或项目资产管理流程时
+    dependencies: [01_project_intake]
+    parallelizable: true
+    output: workspace_plan
+  - id: 12_dashboard_planner
+    name: Dashboard 规划
+    path: skills/12_dashboard_planner/SKILL.md
+    load_when: 用户希望维护网页、项目面板、证据矩阵看板或任务看板时
+    dependencies: [10_knowledge_base_manager]
+    parallelizable: true
+    output: dashboard_structure_plan

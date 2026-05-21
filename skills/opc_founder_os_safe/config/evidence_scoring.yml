@@ -1,0 +1,21 @@
+evidence_scoring:
+  max_score: 25
+  criteria:
+    source_authority: 5
+    recency: 5
+    decision_relevance: 5
+    specificity: 5
+    cross_validation: 5
+  interpretation:
+    strong_core: 22-25 核心证据，可支撑关键建议
+    strong: 18-21 强证据，可作为重要依据
+    medium: 13-17 辅助证据，需要补充核验
+    weak: 0-12 弱证据，不应用作主要结论
+  output_fields:
+    - claim
+    - evidence_text
+    - source_type
+    - pestel_dimension
+    - score
+    - strategic_implication
+    - confidence_level

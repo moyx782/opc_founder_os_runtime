@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OPC Founder OS Dashboard</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;background:#f6f7fb;color:#172033}.wrap{max-width:1160px;margin:0 auto;padding:24px}.card{background:white;border:1px solid #e6e8f0;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 8px 26px rgba(26,33,52,.07)}button{border:0;background:#6d5efc;color:white;border-radius:12px;padding:10px 13px;cursor:pointer}input,textarea{width:100%;box-sizing:border-box;border:1px solid #e6e8f0;border-radius:12px;padding:10px;margin:6px 0 12px}table{width:100%;border-collapse:collapse;background:white}th,td{border-bottom:1px solid #e6e8f0;padding:10px;text-align:left;font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.num{font-size:28px;font-weight:800}.muted{color:#6b7280}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body><div class="wrap">
+<h1>OPC Founder OS Dashboard</h1>
+<p class="muted">本地 Runtime Dashboard：项目、资料、证据、异步任务、模块输出。</p>
+<div class="grid"><div class="card"><div>Documents</div><div id="mDocs" class="num">0</div></div><div class="card"><div>Evidence</div><div id="mEv" class="num">0</div></div><div class="card"><div>Tasks</div><div id="mTasks" class="num">0</div></div><div class="card"><div>Outputs</div><div id="mOut" class="num">0</div></div></div>
+<div class="card"><h2>创建 Workspace</h2><input id="projectName" placeholder="项目名称" value="AI 技术转移评估智能体"><textarea id="decision" placeholder="当前决策">是否优先做高校科研成果转化场景</textarea><button onclick="createWorkspace()">创建</button><pre id="createResult"></pre></div>
+<div class="card"><h2>Dashboard State</h2><button onclick="loadState()">刷新</button><button onclick="downloadState()">导出 JSON</button><pre id="state"></pre></div>
+<div class="card"><h2>Tasks</h2><div id="tasks"></div></div>
+</div><script>
+let state={documents:[],evidence_items:[],agent_tasks:[],module_outputs:[],project:{}};
+async function api(path, options){const r=await fetch(path,{headers:{'Content-Type':'application/json'},...options}); if(!r.ok) throw new Error(await r.text()); return r.json();}
+async function createWorkspace(){const body={project_name:projectName.value,decision:decision.value,industry:'AI / 技术转移',target_market:'中国高校'}; const res=await api('/api/workspaces',{method:'POST',body:JSON.stringify(body)}); createResult.textContent=JSON.stringify(res,null,2); await loadState();}
+async function loadState(){state=await api('/api/dashboard-state'); render();}
+function render(){mDocs.textContent=state.documents.length;mEv.textContent=state.evidence_items.length;mTasks.textContent=state.agent_tasks.length;mOut.textContent=state.module_outputs.length;document.getElementById('state').textContent=JSON.stringify(state,null,2);tasks.innerHTML='<table><tr><th>模块</th><th>任务</th><th>状态</th></tr>'+state.agent_tasks.map(t=>`<tr><td>${t.module_id}</td><td>${t.task_title}</td><td>${t.status}</td></tr>`).join('')+'</table>';}
+function downloadState(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dashboard_state.json';a.click();}
+loadState();
+</script></body></html>

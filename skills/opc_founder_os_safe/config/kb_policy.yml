@@ -1,0 +1,25 @@
+knowledge_base_policy:
+  principle: 资料库不是文件夹，而是证据链与决策链。
+  chain: Document → Chunk → Evidence → Insight → Decision → Action
+  core_objects:
+    - projects
+    - documents
+    - document_chunks
+    - sources
+    - evidence_items
+    - agent_tasks
+    - module_outputs
+    - reports
+  save_when:
+    - 用户上传或描述资料
+    - 外部来源被纳入参考
+    - 模块产生阶段性结果
+    - 证据被提取并评分
+    - 形成战略判断或行动建议
+  retrieval_order:
+    - 项目档案
+    - 已有证据
+    - 模块输出
+    - 自有资料
+    - 权威来源计划
+    - 普通补充资料

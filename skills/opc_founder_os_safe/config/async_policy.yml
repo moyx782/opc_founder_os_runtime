@@ -1,0 +1,17 @@
+async_policy:
+  mode: plan_first
+  use_subagents_when_available: true
+  fallback: sequential_task_board
+  status_flow:
+    - queued
+    - running
+    - waiting_evidence
+    - blocked
+    - done
+    - merged
+  rules:
+    - 复杂任务先输出任务板，不直接生成最终报告。
+    - 每个 Subagent 只负责一个清晰任务。
+    - 每个任务输出结论、证据、假设、缺失信息和置信度。
+    - 总控负责合并，不让子模块直接给最终战略结论。
+    - 如果环境不支持 Subagent，用顺序任务板模拟。

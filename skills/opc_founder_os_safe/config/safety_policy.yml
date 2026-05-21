@@ -1,0 +1,20 @@
+safety_policy:
+  submission_mode: skillhub_safe
+  allowed_content:
+    - Markdown instructions
+    - YAML configuration
+    - templates
+    - examples
+    - human review plans
+  disallowed_content:
+    - executable scripts
+    - local listener services
+    - automatic network request code
+    - embedded web scripts
+    - credential collection
+    - destructive file operations
+  runtime_rules:
+    - 在 SkillHub 中只输出计划，不执行本地命令。
+    - 如果用户需要本地执行，先给出人工审核步骤。
+    - 不请求用户输入密钥、Cookie、Token 或密码。
+    - 不承诺已经检索或执行无法访问的外部能力。
